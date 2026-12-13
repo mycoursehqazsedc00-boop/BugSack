@@ -7,6 +7,7 @@ Error viewer, chat/sound notifier, and FuBar plugin for **[`!BugGrabber`](https:
 ## Client DLL Requirements
 
 - **Required DLLs:** None. Runs purely on stock WoW 1.12.1 / Turtle WoW Lua 5.0 with zero external DLL dependencies.
+- **Optional — ClassicAPI (`CopyToClipboard`):** Enables 1-click plain-text clipboard copying (`CopyToClipboard(text, true)`) via the **Copy** button or `/bugsack copy`, and displays captured `Locals:` from `!BugGrabber` when `debuglocals` is available. (Falls back to `HighlightText()` for manual `Ctrl+C` without ClassicAPI.)
 - **Required Addon:** [`!BugGrabber`](https://github.com/mycoursehqazsedc00-boop/-BugGrabber) (`## RequiredDeps: !BugGrabber`).
 
 ## Features

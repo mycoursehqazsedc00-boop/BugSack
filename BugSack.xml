@@ -81,6 +81,17 @@
 				<OnClick> BugSack:OnNextClick() </OnClick>
 			</Scripts>
 		</Button>
+		<Button name="BugSackCopyButton" inherits="UIPanelButtonTemplate" text="Copy">
+			<Size> <AbsDimension x="64" y="24" /> </Size>
+			<Anchors>
+				<Anchor point="BOTTOM" relativePoint="BOTTOM">
+					<Offset> <AbsDimension x="0" y="20" /> </Offset>
+				</Anchor>
+			</Anchors>
+			<Scripts>
+				<OnClick> BugSack:OnCopyClick() </OnClick>
+			</Scripts>
+		</Button>
 		<Button name="BugSackLastButton" inherits="UIPanelButtonTemplate" text="Last">
 			<Size> <AbsDimension x="64" y="24" /> </Size>
 			<Anchors>

@@ -49,6 +49,9 @@ L:RegisterTranslations("enUS", function() return {
 
 	["Clear errors"] = true,
 	["Clear out the errors database."] = true,
+	["Copy error"] = true,
+	["Copy the current error to clipboard (or select all)."] = true,
+	["Copied error to clipboard."] = true,
 
 	-- Chat messages
 	["You have no errors, yay!"] = true,

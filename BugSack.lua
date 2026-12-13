@@ -200,6 +200,13 @@ function BugSack:ReturnOptionsTable()
 				desc = L["Clear out the errors database."],
 				func = "Reset",
 				order = 10,
+			},
+			copy = {
+				type = "execute",
+				name = L["Copy error"],
+				desc = L["Copy the current error to clipboard (or select all)."],
+				func = "OnCopyClick",
+				order = 11,
 			}
 		}
 	}
@@ -365,7 +372,14 @@ function BugSack:UpdateFrameText()
 		self.str = L["You have no errors, yay!"]
 		caption = L["No errors found"]
 	else
-		self.str = self:FormatError(self.errs[self.cur])
+		local curErr = self.errs[self.cur]
+		self.str = self:FormatError(curErr)
+		if BugGrabber and type(BugGrabber.GetLocals) == "function" then
+			local localsText = BugGrabber.GetLocals(curErr)
+			if localsText and localsText ~= "" then
+				self.str = self.str .. "\n\n|cff999999Locals:|r\n" .. localsText
+			end
+		end
 		if ( GetLocale() == "koKR" ) then
 			caption = string.format(L["Error %d of %d"], self.max, self.cur)
 		else
@@ -426,6 +440,33 @@ end
 function BugSack:OnNextClick()
 	self.cur = self.cur + 1
 	self:UpdateFrameText()
+end
+
+function BugSack:OnCopyClick()
+	local text = self.str
+	if not text or text == "" then
+		local errs = self:GetErrors("current")
+		if errs and errs[1] then
+			text = self:FormatError(errs[1])
+			if BugGrabber and type(BugGrabber.GetLocals) == "function" then
+				local localsText = BugGrabber.GetLocals(errs[1])
+				if localsText and localsText ~= "" then
+					text = text .. "\n\n|cff999999Locals:|r\n" .. localsText
+				end
+			end
+		end
+	end
+	if not text or text == "" then
+		self:Print(L["You have no errors, yay!"])
+		return
+	end
+	if type(CopyToClipboard) == "function" then
+		CopyToClipboard(text, true)
+		self:Print(L["Copied error to clipboard."])
+	elseif BugSackFrameScrollText and BugSackFrame and BugSackFrame:IsShown() then
+		BugSackFrameScrollText:SetFocus()
+		BugSackFrameScrollText:HighlightText()
+	end
 end
 
 function BugSack:ListCurrent()
