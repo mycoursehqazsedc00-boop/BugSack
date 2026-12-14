@@ -235,6 +235,9 @@ function BugSack:OnInitialize()
 			end
 		end)
 	end
+	if BugSackFrameScrollText and type(BugSackFrameScrollText.SetReadOnly) == "function" then
+		BugSackFrameScrollText:SetReadOnly(true)
+	end
 
 	-- Remove old compatibility stuff
 	for _,i in pairs({ "profile", "char", "class", "realm" }) do
